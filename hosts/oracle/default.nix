@@ -14,29 +14,12 @@
     ./minecraft
     ./website
     ./secrets
+
+    ../../modules/common.nix
     ../../modules/locale.nix
     ../../modules/fastBoot.nix
     ../../modules/scripts.nix
   ];
-
-  nix = {
-    settings = {
-      experimental-features = [
-        "nix-command"
-        "flakes"
-      ];
-      trusted-users = [
-        "root"
-        "@wheel"
-      ];
-      auto-optimise-store = true;
-    };
-
-    gc = {
-      automatic = true;
-      options = "--delete-older-than 10d";
-    };
-  };
 
   boot = {
     initrd.availableKernelModules = [ "virtio_scsi" ];
@@ -61,8 +44,6 @@
     networkmanager.enable = true;
     useDHCP = lib.mkDefault true;
   };
-
-  zramSwap.enable = true;
 
   # nixos-rebuild switch --flake .#oracle --target-host oracle --build-host oracle --no-reexec --sudo --ask-sudo-password
 

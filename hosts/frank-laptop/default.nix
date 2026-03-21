@@ -8,47 +8,11 @@
     ./desktop.nix
     ./users.nix
 
+    ../../modules/common.nix
     ../../modules/locale.nix
     ../../modules/scripts.nix
     ../../modules/fastBoot.nix
   ];
-
-  nix = {
-    settings = {
-      experimental-features = [
-        "nix-command"
-        "flakes"
-      ];
-      auto-optimise-store = true;
-    };
-
-    gc = {
-      automatic = true;
-      dates = "weekly";
-      options = "--delete-older-than 14d";
-    };
-  };
-
-  zramSwap.enable = true;
-
-  # Limits.conf
-  security.pam.loginLimits = [
-    {
-      domain = "*";
-      item = "nofile";
-      type = "hard";
-      value = "65535";
-    }
-    {
-      domain = "*";
-      item = "nofile";
-      type = "soft";
-      value = "8192";
-    }
-  ];
-
-  # Not needed in 25.11 hopefully
-  system.rebuild.enableNg = true;
 
   # DO NOT EDIT
   system.stateVersion = "23.11";

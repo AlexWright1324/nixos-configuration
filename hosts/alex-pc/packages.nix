@@ -12,6 +12,7 @@
     fastfetch
 
     # Android
+    android-tools
     scrcpy
 
     # Gaming
@@ -66,7 +67,6 @@
     };
 
     # Android
-    adb.enable = true;
     #droidcam.enable = true;
 
     virt-manager.enable = true;

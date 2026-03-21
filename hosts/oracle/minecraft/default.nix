@@ -7,7 +7,8 @@
     ./xbox
     ./lobby
     # ./keira # Disabled until keira wants it :P
-    ./2026
+    ./sogcraft
+    ./modded
   ];
 
   nixpkgs.overlays = lib.mkForce [ inputs.nix-minecraft.overlay ];

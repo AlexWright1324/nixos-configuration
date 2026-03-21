@@ -35,7 +35,6 @@
         url = "https://cdn.modrinth.com/data/9eGKb6K1/versions/jMopHMDQ/voicechat-velocity-2.6.4.jar";
         hash = "sha256-ESKaE1kc9xP/Xlciz3tcXz6qf9tZQZY6KPWyI6+VmPA=";
       };
-      "velocity.toml" = ./velocity.toml;
       "forwarding.secret" = config.age.secrets.forwardingSecret.path;
     };
   };

@@ -1,4 +1,4 @@
-{ pkgs, lib, ... }:
+{ lib, ... }:
 {
   boot = {
     plymouth = {
@@ -21,8 +21,6 @@
       };
     };
 
-    kernelPackages = pkgs.linuxPackages_cachyos;
-
     kernelModules = [ "kvm-amd" ];
     kernelParams = [
       "quiet"
@@ -33,9 +31,6 @@
       # KVM-AMD
       "amd_iommu=on"
       "iommu=pt"
-
-      # AMDGPU
-      "amdgpu.ppfeaturemask=0xffffffff"
     ];
 
     # RTL8821AE WiFi Driver options
@@ -59,12 +54,16 @@
 
   hardware = {
     enableAllFirmware = true;
+    amdgpu = {
+      overdrive = {
+        enable = true;
+        ppfeaturemask = "0xffffffff";
+      };
+      opencl.enable = true;
+    };
     graphics = {
       enable = true;
       enable32Bit = true;
-      extraPackages = with pkgs; [
-        #rocmPackages.clr.icd
-      ];
     };
     bluetooth.enable = true;
     rtl-sdr.enable = true;

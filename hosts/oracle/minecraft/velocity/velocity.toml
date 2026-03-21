@@ -80,6 +80,7 @@ enable-player-address-logging = true
 lobby = "127.0.0.1:30000"
 keira = "127.0.0.1:30001"
 sogcraft = "127.0.0.1:30002"
+modded = "127.0.0.1:30003"
 
 # In what order we should try servers when a player logs in or is kicked from a server.
 try = [
@@ -93,6 +94,9 @@ try = [
 ]
 "sogcraft.play.alexjameswright.net" = [
     "sogcraft"
+]
+"modded.play.alexjameswright.net" = [
+    "modded"
 ]
 
 [advanced]

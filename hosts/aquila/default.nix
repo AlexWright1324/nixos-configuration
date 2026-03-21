@@ -6,6 +6,7 @@
 
 {
   imports = [
+    ../../modules/common.nix
     ../../modules/locale.nix
     ../../modules/fastBoot.nix
     ../../modules/scripts.nix
@@ -13,23 +14,25 @@
     ./services
   ];
 
-  nix = {
-    settings = {
-      experimental-features = [
-        "nix-command"
-        "flakes"
-      ];
-      trusted-users = [
-        "root"
-        "@wheel"
-      ];
-      auto-optimise-store = true;
-    };
+  # Limits.conf
+  security.pam.loginLimits = [
+    {
+      domain = "*";
+      item = "nofile";
+      type = "hard";
+      value = "65535";
+    }
+    {
+      domain = "*";
+      item = "nofile";
+      type = "soft";
+      value = "8192";
+    }
+  ];
 
-    gc = {
-      automatic = true;
-      options = "--delete-older-than 2d";
-    };
+  nix.gc = {
+    dates = "daily";
+    options = "--delete-older-than 2d";
   };
 
   users = {

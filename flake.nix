@@ -4,7 +4,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
-    chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
+    nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
     agenix = {
       url = "github:ryantm/agenix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -29,6 +29,10 @@
     # Oracle
     nix-minecraft = {
       url = "github:Infinidoge/nix-minecraft";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    nix-modrinth = {
+      url = "github:AlexWright1324/nix-modrinth";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     website = {
@@ -74,12 +78,12 @@
         {
           pre-commit.settings.hooks = {
             nil.enable = true;
-            nixfmt-rfc-style.enable = true;
+            nixfmt.enable = true;
 
             ripsecrets.enable = true; # Scan for secrets
           };
 
-          formatter = pkgs.nixfmt-rfc-style;
+          formatter = pkgs.nixfmt;
 
           devShells.default = pkgs.mkShell {
             inputsFrom = [
@@ -88,6 +92,7 @@
 
             packages = [
               inputs.agenix.packages.${system}.default
+              inputs.nix-modrinth.packages.${system}.default
             ];
           };
         };

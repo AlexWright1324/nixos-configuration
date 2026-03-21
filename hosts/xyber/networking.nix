@@ -4,30 +4,30 @@
     enable = true;
     wait-online.anyInterface = true;
 
-    netdevs = {
-      "br-lan" = {
-        netdevConfig = {
-          Kind = "bridge";
-          Name = "br-lan";
-        };
-      };
-    };
-
     networks = {
-      "10-br-lan" = {
-        matchConfig.Name = "br-lan";
-        networkConfig = {
-          DHCP = "ipv4";
-        };
-        dhcpV4Config = {
-          RouteMetric = 100;
-        };
-      };
-      "20-ethernet" = {
+      "10-ethernet" = {
         matchConfig.Name = "en*";
+        /*
+          networkConfig = {
+            DHCP = "ipv4";
+          };
+          dhcpV4Config = {
+            RouteMetric = 100;
+          };
+        */
+        address = [
+          "192.168.1.2/24"
+        ];
+        routes = [
+          {
+            Gateway = "192.168.1.1";
+          }
+        ];
         networkConfig = {
-          Bridge = "br-lan";
+          DNS = "127.0.0.1";
+          IPv6AcceptRA = true;
         };
+        linkConfig.RequiredForOnline = "routable";
       };
 
       "20-wireless" = {
@@ -39,6 +39,7 @@
         dhcpV4Config = {
           RouteMetric = 600;
         };
+        linkConfig.RequiredForOnline = "routable";
       };
     };
   };

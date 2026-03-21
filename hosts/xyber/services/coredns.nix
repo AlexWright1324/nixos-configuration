@@ -1,9 +1,7 @@
 { pkgs, ... }:
 {
   services = {
-    resolved.extraConfig = ''
-      DNSStubListener=no
-    '';
+    resolved.settings.Resolve.DNSStubListener = "no";
 
     coredns = {
       enable = true;
@@ -16,14 +14,19 @@
               version = "v1.13.0";
             }
           ];
-          vendorHash = "sha256-ttCuaotPbRwmZOze0FBYmwBqG4gmfBtNs5VOQ70/ZaM=";
+          vendorHash = "sha256-FbS+dUKYS4HfNxfcsxnPawH2BdqddJmm04moym0LBCU=";
         }
       );
+
       config = ''
         . {
           errors
           metadata
           # prometheus
+
+          template ANY ANY alexjameswright.net {
+            answer "{{ .Name }} 60 IN A 192.168.1.2"
+          }
 
           blocklist https://big.oisd.nl {
             bootstrap_dns 9.9.9.9:53
