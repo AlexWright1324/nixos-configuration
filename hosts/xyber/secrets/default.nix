@@ -33,6 +33,10 @@
       vaultwarden = {
         file = ./vaultwarden.age;
       };
+
+      immich-upload = {
+        file = ./immich-upload.age;
+      };
     };
   };
 }

@@ -34,5 +34,11 @@
       };
       efi.canTouchEfiVariables = true;
     };
+
+    supportedFilesystems = [
+      "btrfs"
+      "vfat"
+      "exfat"
+    ];
   };
 }

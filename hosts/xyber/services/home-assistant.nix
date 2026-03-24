@@ -25,10 +25,7 @@
         "ibeacon"
         "openai_conversation"
         "google_assistant"
-        "wyoming"
-        "whisper"
         "wake_word"
-        "ollama"
         "reolink"
 
         # Onboarding
@@ -106,7 +103,7 @@
                 action = "media_player.select_source";
                 data = {
                   entity_id = "media_player.bravia_xr_55a80j";
-                  source = ''{{ source }}'';
+                  source = "{{ source }}";
                 };
               };
 
@@ -164,23 +161,9 @@
       ];
     };
 
-    wyoming = {
-      piper.servers.default = {
-        enable = true;
-        voice = "en_GB-cori-high";
-        uri = "tcp://localhost:10200"; # TODO: Unix socket
-      };
-      faster-whisper.servers.default = {
-        enable = true;
-        language = "en";
-        model = "base.en";
-        uri = "tcp://localhost:10300"; # TODO: Unix socket
-      };
-      openwakeword = {
-        enable = true;
-        uri = "tcp://localhost:10400"; # TODO: Unix socket
-      };
-    };
+    caddy.virtualHosts."home-assistant.alexjameswright.net".extraConfig = ''
+      reverse_proxy localhost:8123
+    '';
   };
 
   systemd.services.zigbee2mqtt.preStart = lib.mkForce "";

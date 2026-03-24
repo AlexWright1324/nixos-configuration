@@ -20,6 +20,11 @@
         PUSH_IDENTITY_URI = "https://identity.bitwarden.eu";
       };
     };
+
+    caddy.virtualHosts."vaultwarden.alexjameswright.net".extraConfig = ''
+      reverse_proxy localhost:8222
+      # reverse_proxy unix//run/vaultwarden/vaultwarden.sock
+    '';
   };
 
   #systemd.services.vaultwarden = {

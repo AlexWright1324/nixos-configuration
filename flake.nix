@@ -85,15 +85,28 @@
 
           formatter = pkgs.nixfmt;
 
-          devShells.default = pkgs.mkShell {
-            inputsFrom = [
-              config.pre-commit.devShell
-            ];
+          devShells = {
+            default = pkgs.mkShell {
+              inputsFrom = [
+                config.pre-commit.devShell
+              ];
 
-            packages = [
-              inputs.agenix.packages.${system}.default
-              inputs.nix-modrinth.packages.${system}.default
-            ];
+              packages = [
+                inputs.agenix.packages.${system}.default
+                inputs.nix-modrinth.packages.${system}.default
+              ];
+            };
+
+            immichUpload = pkgs.mkShell {
+              inputsFrom = [
+                config.pre-commit.devShell
+              ];
+
+              packages = with pkgs; [
+                bun
+                immich-cli
+              ];
+            };
           };
         };
     };

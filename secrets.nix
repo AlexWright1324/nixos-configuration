@@ -28,5 +28,6 @@ in
     systems.xyber
   ];
   "hosts/xyber/secrets/vaultwarden.age".publicKeys = allSystemsAndUsers;
+  "hosts/xyber/secrets/immich-upload.age".publicKeys = allSystemsAndUsers;
 
 }

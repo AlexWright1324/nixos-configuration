@@ -5,15 +5,13 @@
     ./home-assistant.nix
     ./cloudflared.nix
     ./vaultwarden.nix
-    ./smokeping.nix
     ./sunshine.nix
     ./coredns.nix
     ./rtl-sdr.nix
-    ./kanidm.nix
-    ./immich.nix
-    ./ollama.nix
+    # ./kanidm.nix pain in the neck ahh
     ./caddy.nix
     ./samba.nix
+    ./immich
   ];
 
   services = {
