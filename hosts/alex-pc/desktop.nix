@@ -4,10 +4,8 @@
   # Graphics
   services = {
     displayManager = {
-      sddm = {
+      plasma-login-manager = {
         enable = true;
-        wayland.enable = true;
-        settings.General.DisplayServer = "wayland";
       };
       autoLogin.enable = true;
       autoLogin.user = "alexw";

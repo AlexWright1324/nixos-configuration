@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 
 {
   imports = [
@@ -31,6 +31,35 @@
     # Development
     bash.enable = true;
     vscode.enable = true;
+    zed-editor = {
+      enable = true;
+
+      extensions = [
+        "nix"
+        "toml"
+        "rust"
+      ];
+
+      userSettings = {
+        load_direnv = "shell_hook";
+        theme = {
+          mode = "system";
+          dark = "One Dark";
+          light = "One Light";
+        };
+        lsp = {
+          nix = {
+            binary = {
+              path_lookup = true;
+            };
+          };
+          nil.binary.path = true;
+          nixd.binary.path_lookup = true;
+        };
+        hour_format = "hour24";
+      };
+    };
+
     direnv = {
       enable = true;
       enableBashIntegration = true;

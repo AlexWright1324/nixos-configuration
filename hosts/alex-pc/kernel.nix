@@ -10,6 +10,7 @@
       "lantian:EeAUQ+W+6r7EtwnmYjeVwx5kOGEBpjlBfPlzGlTNvHc="
     ];
   };
+
   nixpkgs.overlays = [
     inputs.nix-cachyos-kernel.overlays.pinned
   ];

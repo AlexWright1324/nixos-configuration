@@ -92,8 +92,8 @@
               ];
 
               packages = [
-                inputs.agenix.packages.${system}.default
-                inputs.nix-modrinth.packages.${system}.default
+                inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
+                inputs.nix-modrinth.packages.${pkgs.stdenv.hostPlatform.system}.default
               ];
             };
 

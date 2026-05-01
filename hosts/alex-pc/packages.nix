@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 {
   environment.systemPackages = with pkgs; [
     # CLI
@@ -16,7 +16,6 @@
     scrcpy
 
     # Gaming
-    lutris
     heroic
     mangohud
 
