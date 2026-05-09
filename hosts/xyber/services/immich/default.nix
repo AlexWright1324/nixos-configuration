@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 {
   services = {
     immich = {
@@ -41,6 +41,9 @@
 
       # Let udev settle
       ExecStartPre = "${pkgs.coreutils}/bin/sleep 2";
+    };
+    environment = {
+      CONFIG_FILE = config.age.secrets.immich-upload.path;
     };
   };
 

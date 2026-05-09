@@ -11,5 +11,9 @@
   },
   "prettier": {
     "semi": false
+  },
+  "dependencies": {
+    "mqtt": "^5.15.1",
+    "zod": "^4.4.3"
   }
 }

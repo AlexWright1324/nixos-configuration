@@ -41,22 +41,17 @@
       ];
 
       userSettings = {
-        load_direnv = "shell_hook";
+        load_direnv = "direct";
         theme = {
           mode = "system";
           dark = "One Dark";
           light = "One Light";
         };
-        lsp = {
-          nix = {
-            binary = {
-              path_lookup = true;
-            };
+        languages = {
+          Nix = {
+            language_servers = [ "nil" ];
           };
-          nil.binary.path = true;
-          nixd.binary.path_lookup = true;
         };
-        hour_format = "hour24";
       };
     };
 
