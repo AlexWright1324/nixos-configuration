@@ -14,7 +14,7 @@
               version = "v1.13.0";
             }
           ];
-          vendorHash = "sha256-FbS+dUKYS4HfNxfcsxnPawH2BdqddJmm04moym0LBCU=";
+          vendorHash = "sha256-9uFqgr4i1SWqjRocousXKJDbLV28tuy8fZKZyxB12S0=";
         }
       );
 
@@ -24,8 +24,9 @@
           metadata
           # prometheus
 
-          template ANY ANY alexjameswright.net {
-            answer "{{ .Name }} 60 IN A 192.168.1.2"
+          hosts {
+              192.168.1.2 alexjameswright.net
+              fallthrough
           }
 
           blocklist https://big.oisd.nl {

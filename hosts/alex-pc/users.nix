@@ -18,6 +18,7 @@
           "wheel"
           "libvirtd"
           "dialout"
+          "input"
         ];
         subUidRanges = [
           {

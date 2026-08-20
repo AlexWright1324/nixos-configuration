@@ -4,11 +4,12 @@
     inputs.nix-minecraft.nixosModules.minecraft-servers
 
     ./velocity
-    ./xbox
     ./lobby
+    # ./xbox
     # ./keira # Disabled until keira wants it :P
-    ./sogcraft
-    ./modded
+    # ./sogcraft
+    # ./modded
+    ./modded26
   ];
 
   nixpkgs.overlays = lib.mkForce [ inputs.nix-minecraft.overlay ];

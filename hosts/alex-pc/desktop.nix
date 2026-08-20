@@ -13,6 +13,23 @@
     desktopManager = {
       plasma6.enable = true;
     };
+    xserver = {
+      enable = true;
+      #autorun = false;
+      exportConfiguration = true;
+      excludePackages = with pkgs; [
+        xterm
+      ];
+    };
+    libinput = {
+      enable = true;
+      mouse = {
+        accelProfile = "flat";
+      };
+      touchpad = {
+        accelProfile = "flat";
+      };
+    };
     dbus.implementation = "broker";
   };
 

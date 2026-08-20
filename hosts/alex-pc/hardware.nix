@@ -66,6 +66,7 @@
       enable32Bit = true;
     };
     bluetooth.enable = true;
+    steam-hardware.enable = true;
     rtl-sdr.enable = true;
     cpu.amd.updateMicrocode = true;
   };

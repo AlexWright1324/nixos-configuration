@@ -13,6 +13,7 @@
         ROCKET_PORT = "8222";
 
         SIGNUPS_ALLOWED = false;
+        SHOW_PASSWORD_HINT = true;
 
         PUSH_ENABLED = true;
         PUSH_INSTALLATION_ID = "3916a045-b2c9-4835-94fe-b39301709e28";

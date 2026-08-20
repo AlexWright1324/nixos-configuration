@@ -17,18 +17,21 @@ in
 {
   services.caddy = {
     enable = true;
+
     package = pkgs.caddy.withPlugins {
       # https://github.com/caddy-dns/cloudflare
-      plugins = [ "github.com/caddy-dns/cloudflare@v0.2.2" ];
-      hash = "sha256-dnhEjopeA0UiI+XVYHYpsjcEI6Y1Hacbi28hVKYQURg=";
+      plugins = [ "github.com/caddy-dns/cloudflare@v0.2.4" ];
+      hash = "sha256-7GoH8YLCoPmPExQxoga2FHB58zQDoZVf1BBwkVi0SsQ=";
     };
 
-    virtualHosts."alexjameswright.net".extraConfig = ''
-      root * ${website}
-      file_server
-    ''
-    + cloudflare;
-
+    /*
+      FIXME: BROKEN
+      virtualHosts."alexjameswright.net".extraConfig = ''
+        root * ${website}
+        file_server
+      ''
+      + cloudflare;
+    */
     virtualHosts."go.alexjameswright.net".extraConfig = ''
       handle /hostacoffee {
         redir https://alexjameswright.net/hostacoffeemanual.pdf

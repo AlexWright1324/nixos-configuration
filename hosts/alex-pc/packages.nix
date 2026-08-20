@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 {
   environment.systemPackages = with pkgs; [
     # CLI
@@ -31,6 +31,31 @@
   ];
 
   services = {
+    udev.extraRules = ''
+      # Nearcade — virtual controller udev rules
+
+      # Ensure uinput itself is accessible without root
+      KERNEL=="uinput", MODE="0666", GROUP="input", OPTIONS+="static_node=uinput"
+
+      # Xbox 360 Virtual Pad
+      SUBSYSTEM=="input", ATTRS{idVendor}=="045e", ATTRS{idProduct}=="028e", TAG+="uaccess"
+
+      # Xbox One Virtual Pad
+      SUBSYSTEM=="input", ATTRS{idVendor}=="045e", ATTRS{idProduct}=="02ea", TAG+="uaccess"
+
+      # Xbox Series Virtual Pad
+      SUBSYSTEM=="input", ATTRS{idVendor}=="045e", ATTRS{idProduct}=="0b12", TAG+="uaccess"
+
+      # PS4 DualShock 4 Virtual Pad
+      SUBSYSTEM=="input", ATTRS{idVendor}=="054c", ATTRS{idProduct}=="09cc", TAG+="uaccess"
+
+      # PS5 DualSense Virtual Pad
+      SUBSYSTEM=="input", ATTRS{idVendor}=="054c", ATTRS{idProduct}=="0ce6", TAG+="uaccess"
+
+      # Xbox One Virtual Pad — force joystick identity, suppress mouse/keyboard confusion
+      SUBSYSTEM=="input", ATTRS{name}=="Microsoft Xbox*", \
+        ENV{ID_INPUT_JOYSTICK}="1", ENV{ID_INPUT_MOUSE}="0", ENV{ID_INPUT_KEY}="0"
+    '';
     hardware.openrgb = {
       enable = true;
       package = pkgs.openrgb-with-all-plugins;
@@ -62,7 +87,7 @@
     nix-ld.enable = true;
     appimage = {
       enable = true;
-      binfmt = true;
+      #binfmt = true;
     };
 
     # Android
@@ -84,12 +109,30 @@
     # Gaming
     steam = {
       enable = true;
-      gamescopeSession.enable = true;
+      extest.enable = true;
+      #gamescopeSession.enable = true;
+      extraPackages = with pkgs; [
+        libXcursor
+        libXi
+        libXinerama
+        libXScrnSaver
+        libpng
+        libpulseaudio
+        libvorbis
+        stdenv.cc.cc.lib # Provides libstdc++.so.6
+        libkrb5
+        keyutils
+        hidapi
+        gamescope
+      ];
       extraCompatPackages = with pkgs; [
         proton-ge-bin
       ];
     };
     gamemode.enable = true;
+    gamescope = {
+      enable = true;
+    };
 
     git = {
       enable = true;
