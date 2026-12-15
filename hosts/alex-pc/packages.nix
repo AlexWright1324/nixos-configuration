@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 {
   environment.systemPackages = with pkgs; [
     # CLI
@@ -28,6 +28,9 @@
 
     # Printing
     orca-slicer
+
+    # Monitorize (testing)
+    inputs.monitorize.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
   services = {
@@ -70,9 +73,13 @@
       enable = true;
       nssmdns4 = true;
     };
-    scx = {
+    scx-loader = {
       enable = true;
-      scheduler = "scx_rusty";
+      schedsPackages = with pkgs; [ scx.full ];
+      config = {
+        default_sched = "scx_lavd";
+        default_mode = "Auto";
+      };
     };
     lact.enable = true;
     sunshine = {
@@ -110,20 +117,13 @@
     steam = {
       enable = true;
       extest.enable = true;
-      #gamescopeSession.enable = true;
       extraPackages = with pkgs; [
-        libXcursor
-        libXi
-        libXinerama
-        libXScrnSaver
-        libpng
-        libpulseaudio
-        libvorbis
-        stdenv.cc.cc.lib # Provides libstdc++.so.6
-        libkrb5
-        keyutils
-        hidapi
-        gamescope
+        nss
+        nspr
+        SDL2
+        libSM
+        libICE
+        libXt
       ];
       extraCompatPackages = with pkgs; [
         proton-ge-bin

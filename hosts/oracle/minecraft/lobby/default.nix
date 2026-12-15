@@ -3,14 +3,18 @@
   services.minecraft-servers.servers.lobby = {
     enable = true;
 
-    package = pkgs.velocityServers.velocity.overrideAttrs (oldAttrs: {
-      src = pkgs.fetchurl {
-        pname = "NanoLimbo";
-        url = "https://github.com/BoomEaro/NanoLimbo/releases/download/1.10.2/NanoLimbo.jar";
-        version = "1.10.2";
-        hash = "sha256-GVNpXTIAN+oed5m5Dz/pCpn04lEvTybl2K5b0xKYUxE=";
-      };
-    });
+    package =
+      (pkgs.velocityServers.velocity.override {
+        jre_headless = pkgs.openjdk25_headless;
+      }).overrideAttrs
+        (oldAttrs: {
+          src = pkgs.fetchurl {
+            pname = "NanoLimbo";
+            url = "https://github.com/Nan1t/NanoLimbo/releases/download/v1.13.0/NanoLimbo.jar";
+            version = "1.13.0";
+            hash = "sha256-iE3D1JQfsJZN/TSM68Zq+2krFWohPMmA1vR/AkQUMs8=";
+          };
+        });
   };
 
   system.activationScripts."lobby-config" = ''

@@ -22,6 +22,7 @@
         extraGroups = [
           "wheel"
           "minecraft"
+          "terraria"
         ];
 
         openssh.authorizedKeys.keys = [

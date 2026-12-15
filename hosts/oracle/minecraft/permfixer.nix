@@ -27,11 +27,4 @@
     };
   };
 
-  services.openssh = {
-    extraConfig = ''
-      Match Group minecraft
-          ForceCommand internal-sftp -u 0002
-    '';
-  };
-
 }

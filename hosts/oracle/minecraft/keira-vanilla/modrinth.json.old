@@ -1,0 +1,72 @@
+{
+  "metadata": {
+    "minecraft_version": "26.2",
+    "loader": "fabric",
+    "loader_version": "0.19.3"
+  },
+  "mods": [
+    {
+      "project_id": "y8K2TFS3",
+      "version_id": "dYGDScQY",
+      "version_number": "v1.7.15-mc26.2",
+      "name": "AfkPlus",
+      "url": "https://cdn.modrinth.com/data/y8K2TFS3/versions/dYGDScQY/afkplus-v1.7.15-mc26.2.jar",
+      "hash": "sha512-kb1Rumyvk+SDDkxKnMYMw/pScC9DaF16SfC77d3nbuoEKVNEQaEc2i1pOcenKO5rhDHhxWdmSp450P79PDzdyA==",
+      "loader": "fabric"
+    },
+    {
+      "project_id": "r0v8vy1s",
+      "version_id": "blSBYnpw",
+      "version_number": "mc26.2-1.9.0",
+      "name": "Alternate Current",
+      "url": "https://cdn.modrinth.com/data/r0v8vy1s/versions/blSBYnpw/alternate-current-mc26.2-1.9.0.jar",
+      "hash": "sha512-MZ6Z23ZQ7zFbpbWqfRoLr9rrB7HXK9TBRIn060UMdsZI/lPj+KJkPvflmoKRszFN7Y2n/EwkaLTHYrhVRBSxTw==",
+      "loader": "fabric"
+    },
+    {
+      "project_id": "sml2FMaA",
+      "version_id": "AK313N9m",
+      "version_number": "fabric-1.4.16+26.1",
+      "name": "AntiXray",
+      "url": "https://cdn.modrinth.com/data/sml2FMaA/versions/AK313N9m/antixray-fabric-1.4.16%2B26.1.jar",
+      "hash": "sha512-IT5l7gWEpmAhGPnm74Ydk/wJFgxbMrYn0pS5IKCNXPwlqDnyW/sqU73xreuNT9WMpnQ6PJk+h8+Ljis3G6Kp6w==",
+      "loader": "fabric"
+    },
+    {
+      "project_id": "EsAfCjCV",
+      "version_id": "uo5bAN1Y",
+      "version_number": "3.0.10+mc26.2",
+      "name": "AppleSkin",
+      "url": "https://cdn.modrinth.com/data/EsAfCjCV/versions/uo5bAN1Y/appleskin-fabric-mc26.2-3.0.10.jar",
+      "hash": "sha512-3fMdj+I59mdgYyYGIhqepV0xkHqff4ZnMxkpytNIRX7CGZy5DUEO4aBuNrr8AaO/FSoG/Tybnkb1CEEkCHWDKw==",
+      "loader": "fabric"
+    },
+    {
+      "project_id": "vEC2jm6I",
+      "version_id": "T6OSY8vJ",
+      "version_number": "0.2.4+alpha-26.2",
+      "name": "Async",
+      "url": "https://cdn.modrinth.com/data/vEC2jm6I/versions/T6OSY8vJ/async-fabric-0.2.4%2Balpha-26.2.jar",
+      "hash": "sha512-chETKbJolU0sBcgKBm6cnFfdvoyVleD1ac89RccLoDxIj/MRWd7tCuaxWhNSuR+aFd43hv5XD3e8Jv/47QUNeg==",
+      "loader": "fabric"
+    },
+    {
+      "project_id": "MBAkmtvl",
+      "version_id": "hT8Zt2uD",
+      "version_number": "26.2.0.6+fabric-26.2",
+      "name": "Balm",
+      "url": "https://cdn.modrinth.com/data/MBAkmtvl/versions/hT8Zt2uD/balm-fabric-26.2-26.2.0.6.jar",
+      "hash": "sha512-CgtLcfKHer0jTPhTAhZbsFsssOPAt8VD+gwS5a4nHch58wDstvHbsAxqi/XkLkVNTxaKlwoPSmTEqCEivyqPxg==",
+      "loader": "fabric"
+    },
+    {
+      "project_id": "fALzjamp",
+      "version_id": "4Eotm6ov",
+      "version_number": "1.5.3",
+      "name": "Chunky",
+      "url": "https://cdn.modrinth.com/data/fALzjamp/versions/4Eotm6ov/Chunky-Fabric-1.5.3.jar",
+      "hash": "sha512-uDv+eyGNCqYjKvl3rnQdwfgrEOUM0Su3WfZc9Ba4tivsy1Q+WH7wuWcKvgOBVmD44JG8aCNiTWXPBzAFcVc1Fg==",
+      "loader": "fabric"
+    }
+  ]
+}

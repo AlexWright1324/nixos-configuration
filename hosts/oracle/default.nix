@@ -12,6 +12,7 @@
     ./shackbot.nix
     ./users.nix
     ./minecraft
+    ./terraria
     ./website
     ./secrets
 

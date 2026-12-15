@@ -25,14 +25,26 @@
       url = "github:nix-community/disko/latest";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    monitorize = {
+      url = "github:alexwright1324/project-monitorize";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     # Oracle
+    box64-binfmt = {
+      url = "github:Yeshey/nixos-box64-binfmt";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nix-minecraft = {
       url = "github:Infinidoge/nix-minecraft";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-modrinth = {
       url = "github:AlexWright1324/nix-modrinth";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    nix-tmodloader = {
+      url = "github:AlexWright1324/nix-tmodloader";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     website = {
@@ -94,6 +106,7 @@
               packages = [
                 inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
                 inputs.nix-modrinth.packages.${pkgs.stdenv.hostPlatform.system}.default
+                (builtins.attrValues (import ./scripts { inherit pkgs; }))
               ];
             };
 

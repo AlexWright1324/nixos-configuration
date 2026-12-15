@@ -5,11 +5,13 @@
 
     ./velocity
     ./lobby
-    # ./xbox
-    # ./keira # Disabled until keira wants it :P
-    # ./sogcraft
-    # ./modded
+    ./vanilla
+    ./xbox
+    ./keira-vanilla
     ./modded26
+    ./creative
+
+    ./permfixer.nix
   ];
 
   nixpkgs.overlays = lib.mkForce [ inputs.nix-minecraft.overlay ];
